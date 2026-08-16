@@ -1,0 +1,95 @@
+{
+ "stage": "1단계",
+ "note": "기출 2 + 창작 3 · 어법 준동사 집중 보강",
+ "prevWrong": null,
+ "questions": [
+  {
+   "src": "[기출] 2026학년도 수능 29번",
+   "external": {
+    "file": "26수능.pdf",
+    "qno": "29번"
+   },
+   "type": "어법",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 <b>틀린</b> 것은?",
+   "answer": 2,
+   "sol": {
+    "why": "주어는 '도구·채집 기술·생태 지식·사회적 배치의 묶음'인데 그 문장에 <b>본동사가 없다</b>. used by…는 주어를 꾸미는 분사구일 뿐이다. 따라서 being이 아니라 <b>is</b>가 와야 한다.",
+    "trap": "주어가 A, B, C, D로 길게 늘어지고 그 뒤에 used by…까지 붙어서, 읽는 사람이 <em>동사를 이미 봤다고 착각</em>하게 만든다. used를 본동사로 잘못 읽으면 being이 자연스럽게 느껴진다.",
+    "check": "밑줄에 <b>-ing / p.p.</b>가 보이면 먼저 <b>\"이 문장의 본동사가 따로 있나?\"</b>를 센다. 본동사가 없으면 준동사는 무조건 틀린 것이다."
+   }
+  },
+  {
+   "src": "[기출] 2026학년도 수능 20번",
+   "external": {
+    "file": "26수능.pdf",
+    "qno": "20번"
+   },
+   "type": "주장",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "answer": 2,
+   "sol": {
+    "why": "마지막 문장의 <em>must be recognized</em>가 주장을 직접 말한다. 첫 문장의 <em>failed to recognize</em>와 정확히 짝을 이룬다.",
+    "trap": "③은 Shakespeare라는 유명한 고유명사가 눈에 띄어서 고르기 쉽다. 그러나 셰익스피어는 <em>Unlike Shakespeare</em>, 즉 <b>대조를 위한 비교 대상</b>으로만 등장한다. Unlike/Compared to 뒤의 대상은 글의 주인공이 아니다.",
+    "check": "주장 문항은 <b>must / should / need to</b>가 들어간 문장을 먼저 찾는다. 고유명사가 나오면 \"주인공인가, 비교 대상인가\"를 확인."
+   }
+  },
+  {
+   "src": "[창작·웹] 자체 제작 · 준동사 확인",
+   "type": "어법",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 <b>틀린</b> 것은?",
+   "passage": "For centuries, mapmakers drew coastlines that <u>① were</u> partly imagined, filling the empty spaces with sea creatures and confident guesses. A captain who carried such a chart <u>② felt</u> prepared, even when it was badly wrong. Modern navigation makes it easy <u>③ to laugh</u> at those documents. Yet the charts produced by these early cartographers <u>④ being</u> valued less for their accuracy than for the certainty they projected — and that preference has not disappeared. We still choose a detailed plan over an honest blank, and a forecast that sounds certain over one <u>⑤ admitting</u> doubt.",
+   "note": "* cartographer: 지도 제작자",
+   "opts": [
+    "were",
+    "felt",
+    "to laugh",
+    "being",
+    "admitting"
+   ],
+   "answer": 4,
+   "sol": {
+    "why": "1번 문항과 <b>똑같은 구조</b>다. 주어는 <em>the charts</em>, produced by these early cartographers는 주어를 꾸미는 분사구여서 본동사가 비어 있다 → being이 아니라 <b>were</b>.",
+    "trap": "③ to laugh와 ⑤ admitting이 흔들리게 만든다. ③은 <em>makes it easy to laugh</em>로 it이 가목적어라 to부정사가 맞고, ⑤는 <em>one(= a forecast) admitting doubt</em>로 명사를 뒤에서 꾸미는 분사라 맞다. 둘 다 <b>본동사가 이미 있는</b> 문장이다.",
+    "check": "밑줄 문항은 <b>①부터 순서대로 보지 말고</b>, 문장마다 본동사를 먼저 세어라. 동사가 비어 있는 문장이 답이다."
+   }
+  },
+  {
+   "src": "[창작·웹] 자체 제작",
+   "type": "요지",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "passage": "Willpower gets most of the credit when someone finally changes a habit, but it is usually the least reliable part of the story. People who succeed in exercising regularly are rarely more determined than those who give up; more often, they have simply made the behaviour harder to skip. They sleep in their running clothes. They agree to meet a friend at six who will notice an empty sidewalk. Each of these arrangements removes one decision from the morning, and a decision that is never made cannot be lost. Motivation rises and falls with sleep, weather and mood, but a well-built routine keeps working on the mornings when motivation does not show up at all.",
+   "opts": [
+    "행동 변화를 지속시키는 것은 의지력보다 미리 설계된 환경과 습관이다.",
+    "운동은 혼자 하는 것보다 다른 사람과 함께할 때 효과가 크다.",
+    "목표는 처음부터 달성 가능한 수준으로 낮춰 잡아야 한다.",
+    "충분한 수면이 아침 운동의 성패를 좌우한다.",
+    "의지가 약한 사람일수록 전문가의 도움을 받아야 한다."
+   ],
+   "answer": 1,
+   "sol": {
+    "why": "첫 문장에서 <em>willpower … the least reliable part</em>로 통념을 내리고, 마지막 문장 <em>a well-built routine keeps working</em>으로 대안을 세운다. 운동복·친구 약속은 그 대안의 <b>예시</b>다.",
+    "trap": "②는 '친구와 여섯 시에 만난다'는 한 줄에서 나온다. 그런데 이 문장은 <em>운동을 건너뛰기 어렵게 만드는 장치</em>의 예시지, 함께 하는 운동의 효과를 말한 것이 아니다.",
+    "check": "요지 문항에서 <b>예시 한 줄만 근거인 선택지</b>는 거의 오답이다. 첫 문장과 마지막 문장 둘 다를 설명하는 선택지를 고른다."
+   }
+  },
+  {
+   "src": "[창작·웹] 자체 제작",
+   "type": "주제",
+   "stem": "다음 글의 주제로 가장 적절한 것은?",
+   "passage": "When a factory closes, the cheapest option on paper is almost always to knock it down and start again. Demolition, however, hides costs that never appear in the estimate. The concrete and steel already standing represent decades of energy that has been spent and cannot be spent twice; replacing them means paying that bill a second time. Cities that turned old mills into apartments and libraries found that the conversions ran slower and demanded more patience, but they produced buildings that residents grew attached to, and attached residents move away less often. The greenest building, as one architect likes to say, is usually the one that is already standing.",
+   "opts": [
+    "hidden costs of demolishing and rebuilding old structures",
+    "techniques for making concrete more environmentally friendly",
+    "the difficulty of finding tenants for converted factories",
+    "how architects design public libraries for growing cities",
+    "why large construction projects usually exceed their budgets"
+   ],
+   "answer": 1,
+   "sol": {
+    "why": "<em>Demolition, however, hides costs that never appear in the estimate</em>가 주제문이고, 마지막 문장 <em>the greenest building is the one already standing</em>이 이를 정리한다. 철거의 숨은 비용이 글 전체를 관통한다.",
+    "trap": "⑤는 costs, budget, construction 같은 <b>같은 계열 단어</b>를 쓰기 때문에 익숙하게 느껴진다. 하지만 이 글은 '예산 초과'를 다룬 적이 없다. 지문의 소재는 <b>철거 vs 재사용</b>이다.",
+    "check": "주제 선택지는 지문 단어가 많이 겹치는 쪽이 아니라, <b>중심 대비(A가 아니라 B)</b>를 담은 쪽을 고른다."
+   }
+  }
+ ]
+}
