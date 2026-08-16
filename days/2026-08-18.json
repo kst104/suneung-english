@@ -1,0 +1,96 @@
+{
+ "stage": "1단계",
+ "note": "기출 2 + 창작 3 · 어법 수일치 추가 · 제목 유형 첫 등장",
+ "prevWrong": null,
+ "questions": [
+  {
+   "src": "[기출] 2025학년도 수능 29번",
+   "external": {
+    "file": "25수능.pdf",
+    "qno": "29번"
+   },
+   "type": "어법",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 <b>틀린</b> 것은?",
+   "answer": 2,
+   "sol": {
+    "why": "주어는 <em>patients</em>(복수)이고, recovering from a brain injury affecting the motor system은 그 주어를 꾸미는 <b>분사구</b>일 뿐이다. 따라서 knows가 아니라 <b>know</b>. 새 유형이지만 원리는 같다 — <b>수식어를 걷어내고 진짜 주어를 찾는 것</b>.",
+    "trap": "주어와 동사 사이에 recovering… injury… system이 끼어 있어서, 바로 앞의 단수명사 <em>system</em>을 주어로 착각하기 쉽다. 출제자는 항상 동사 <b>바로 앞</b>에 반대 수의 명사를 놓아 둔다.",
+    "check": "수일치는 <b>동사 바로 앞 명사</b>가 아니라 <b>문장의 주어</b>와 맞춘다. 전치사구·분사구·관계절은 손가락으로 가리고 읽어라."
+   }
+  },
+  {
+   "src": "[기출] 2025학년도 수능 22번",
+   "external": {
+    "file": "25수능.pdf",
+    "qno": "22번"
+   },
+   "type": "요지",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "answer": 2,
+   "sol": {
+    "why": "<b>첫 문장</b>이 '감정을 이해하는 능력은 집단 상황에서 특히 중요하다'로 요지를 던지고, <b>마지막 문장</b>이 '건설적 갈등 해결과 집단 기능 향상을 촉진한다'로 그대로 받는다. 갈등 상황은 <b>예시(for example)</b>다.",
+    "trap": "①은 '갈등'이라는 단어가 지문에 있어서 익숙하게 들린다. 하지만 지문은 감정을 <b>조절</b>하라고 하지 않았다 — <b>이해</b>하고 <b>표현</b>하라고 했다. 조절(regulate)과 이해(understand)는 다른 능력이다.",
+    "check": "요지 선택지의 <b>동사</b>를 확인하라. 지문이 '이해'를 말하는데 선택지가 '조절'이면 다른 글이다. 명사만 겹쳐 보고 고르지 않는다."
+   }
+  },
+  {
+   "src": "[창작·웹] 자체 제작 · 수일치 확인",
+   "type": "어법",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 <b>틀린</b> 것은?",
+   "passage": "The number of languages spoken in the world <u>① is</u> falling faster than at any point in recorded history. Roughly half of the six thousand tongues now in use <u>② are</u> expected to disappear within a century. Linguists who study endangered speech <u>③ argues</u> that each loss removes a distinct way of sorting experience — of naming colours, of marking time, of describing what a family is. Recording a dying language properly <u>④ takes</u> years, and there are far more languages than there are researchers. What vanishes with the last speaker is not merely a vocabulary but a library that was never written down, <u>⑤ leaving</u> no copy behind.",
+   "note": "* endangered: 소멸 위기의",
+   "opts": [
+    "is",
+    "are",
+    "argues",
+    "takes",
+    "leaving"
+   ],
+   "answer": 3,
+   "sol": {
+    "why": "주어는 <em>Linguists</em>(복수)이고 who study endangered speech는 주어를 꾸미는 <b>관계절</b>이다. 따라서 argues가 아니라 <b>argue</b>.",
+    "trap": "①과 ②가 헷갈린다. <em>The number of + 복수명사</em>는 '숫자'라서 <b>단수</b>(is), <em>half of + 복수명사</em>는 뒤 명사를 따라 <b>복수</b>(are)다. 둘 다 맞다. ④ takes는 동명사 주어라 단수, ⑤ leaving은 분사구문이라 맞다.",
+    "check": "동사 앞의 <b>관계절 who/that …</b>은 통째로 가려라. 가리고 남는 명사가 진짜 주어다."
+   }
+  },
+  {
+   "src": "[창작·웹] 자체 제작",
+   "type": "제목",
+   "stem": "다음 글의 제목으로 가장 적절한 것은?",
+   "passage": "For most of history the night was reliably dark, and the animals that moved through it navigated by moonlight. Streetlights changed that within a single century. Moths that once steered by a fixed point in the sky now circle bulbs until they exhaust themselves, and the insects that pollinate night-blooming plants arrive in smaller numbers each season. The damage, however, is not caused by light itself but by light in the wrong place — spilling upward and sideways, far past the pavement it was meant to serve. A simple metal shield that aims a lamp downward costs very little and gives back most of the darkness. Few environmental problems arrive with a remedy this cheap.",
+   "note": "* pollinate: 수분(受粉)하다",
+   "opts": [
+    "Why Cities Will Never Give Up Their Streetlights",
+    "The Vanishing Moth: A Species Beyond Saving",
+    "How Insects Learned to Navigate by Moonlight",
+    "Light in the Wrong Place: A Problem with a Cheap Fix",
+    "Brighter Streets, Safer Nights: The Case for Lighting"
+   ],
+   "answer": 4,
+   "sol": {
+    "why": "<em>not caused by light itself but by light in the wrong place</em>가 문제 정의이고, 마지막 두 문장 <em>costs very little … a remedy this cheap</em>이 해법을 못 박는다. 제목은 <b>문제 + 해법</b>을 둘 다 담아야 한다.",
+    "trap": "②는 나방이 지문에 등장해서 끌린다. 그러나 글은 <em>Beyond Saving</em>(구제 불능)이라고 말한 적이 없다 — 정반대로 <b>싸게 고칠 수 있다</b>고 한다. ③은 배경 설명 한 줄일 뿐이다.",
+    "check": "제목 문항은 <b>마지막 문장의 태도</b>와 맞춰라. 글이 희망적으로 끝나면 비관적 제목은 배제된다."
+   }
+  },
+  {
+   "src": "[창작·웹] 자체 제작",
+   "type": "주장",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "passage": "Students often measure reading by how many pages they have covered, and a highlighter makes this feel productive. But a marked page is not a remembered page. The yellow stripes record where your eyes slowed down, not what your mind kept. Close the book at the end of a section and say aloud, in your own words, what it argued. Within seconds you will discover whether you understood it, and the gaps you find are the only part worth rereading. This takes about a minute and feels uncomfortable, which is exactly why most students skip it. Stop after each section and explain it back to yourself before you turn the page.",
+   "opts": [
+    "독서량을 늘리려면 읽는 속도를 높여야 한다.",
+    "중요한 부분은 형광펜으로 표시하며 읽어야 한다.",
+    "읽은 내용을 단락마다 자기 말로 설명해 봐야 한다.",
+    "이해가 안 되는 부분은 넘어갔다가 나중에 다시 봐야 한다.",
+    "독서 후에는 반드시 독후감을 작성해야 한다."
+   ],
+   "answer": 3,
+   "sol": {
+    "why": "<em>say aloud, in your own words, what it argued</em>와 마지막 명령문 <em>explain it back to yourself before you turn the page</em>가 주장이다. 8월 17일 주장 문항과 같은 구조 — <b>명령문에 답이 있다</b>.",
+    "trap": "②는 첫 문장에 형광펜이 나와서 고르게 된다. 그러나 이 문장은 <b>But으로 반박당하는 통념</b>이다(<em>a marked page is not a remembered page</em>).",
+    "check": "주장 문항은 이제 습관으로 만들자 — <b>①But·However 찾기 → ②그 뒤의 명령문 찾기</b>. 첫 문장은 건드리지 않는다."
+   }
+  }
+ ]
+}
