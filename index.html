@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수능영어">
+<meta name="theme-color" content="#faf9f7">
+<title>수능 영어 학습 캘린더</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#faf9f7; --card:#ffffff; --line:#e5e1db; --line2:#f0ede8;
+  --ink:#1c1b19; --ink2:#5f5b55; --ink3:#8d8880;
+  --accent:#b4571f; --accent-soft:#fdf3ec;
+  --ok:#2f7a4d; --ok-soft:#eef7f1;
+  --bad:#b33232; --bad-soft:#fdf0ef;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px; line-height:1.6;
+  -webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px;}
+@supports(padding:max(0px)){
+  .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right));}
+}
+
+header.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px;}
+header.top h1{font-size:20px;margin:0;letter-spacing:-.02em;}
+.stage{
+  font-size:12px;background:var(--accent-soft);color:var(--accent);
+  border:1px solid #f0dcce;border-radius:999px;padding:3px 10px;font-weight:600;
+}
+.streak{font-size:12px;color:var(--ink3);}
+
+.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;align-items:start;}
+@media (max-width:860px){.layout{grid-template-columns:1fr;}}
+
+/* ---------- calendar ---------- */
+.cal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:sticky;top:16px;}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.cal-head .m{font-size:14px;font-weight:600;}
+.cal-head button{
+  border:1px solid var(--line);background:#fff;border-radius:7px;width:28px;height:28px;
+  cursor:pointer;color:var(--ink2);font-size:14px;line-height:1;
+}
+.cal-head button:hover{background:var(--line2);}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px;}
+.dow span{text-align:center;font-size:11px;color:var(--ink3);padding:4px 0;}
+.dow span:first-child{color:#c06a6a;}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.day{
+  aspect-ratio:1/1;border:none;background:transparent;border-radius:8px;cursor:default;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:13px;color:var(--ink3);font-family:inherit;padding:0;
+}
+.day.pad{visibility:hidden;}
+.day.has{cursor:pointer;color:var(--ink);font-weight:600;background:var(--accent-soft);}
+.day.has:hover{background:#fbe8db;}
+.day.sel{background:var(--accent)!important;color:#fff!important;}
+.day.today{box-shadow:inset 0 0 0 1.5px var(--line);}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--accent);}
+.day.sel .dot{background:#fff;}
+.day.done .dot{background:var(--ok);}
+.cal-legend{margin-top:12px;padding-top:11px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--ink3);display:flex;flex-direction:column;gap:5px;}
+.cal-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+
+/* ---------- panel ---------- */
+.panel{min-width:0;}
+.empty{
+  background:var(--card);border:1px dashed var(--line);border-radius:12px;
+  padding:52px 24px;text-align:center;color:var(--ink3);font-size:14px;
+}
+.sess-head{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.sess-head .d{font-size:16px;font-weight:600;}
+.sess-head .meta{font-size:12.5px;color:var(--ink3);margin-top:2px;}
+.score{font-size:13px;font-weight:600;color:var(--ink2);}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.q-no{font-weight:700;font-size:14px;}
+.tag{font-size:11px;padding:2px 8px;border-radius:5px;border:1px solid var(--line);color:var(--ink3);background:#fbfaf9;}
+.tag.src{border-color:#dcd3c6;background:#fbf7f0;color:#8a7754;}
+.q-stem{font-size:14.5px;font-weight:600;margin:8px 0 12px;}
+.passage{
+  font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.85;
+  background:#fcfbf9;border:1px solid var(--line2);border-left:3px solid #e3d9cb;
+  border-radius:8px;padding:14px 16px;margin-bottom:14px;color:#232120;
+}
+.passage.letter{white-space:pre-line;}
+.passage u{text-decoration:none;border-bottom:1.5px solid #b9a98f;padding-bottom:1px;}
+.note{font-size:12px;color:var(--ink3);margin-top:8px;font-family:inherit;}
+
+.opts{display:flex;flex-direction:column;gap:6px;}
+.opt{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;
+  border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;
+  cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);line-height:1.55;
+}
+.opt:hover:not(:disabled){border-color:#d5c9b8;background:#fdfcfa;}
+.opt .n{font-weight:600;color:var(--ink3);flex-shrink:0;}
+.opt.pick{border-color:var(--accent);background:var(--accent-soft);}
+.opt.pick .n{color:var(--accent);}
+.opt:disabled{cursor:default;}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft);}
+.opt.correct .n{color:var(--ok);}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);}
+.opt.wrong .n{color:var(--bad);}
+.opt .mk{margin-left:auto;font-size:11.5px;font-weight:700;flex-shrink:0;}
+.opt.correct .mk{color:var(--ok);}
+.opt.wrong .mk{color:var(--bad);}
+
+.why{margin-top:12px;}
+.why label{font-size:12px;color:var(--ink3);display:block;margin-bottom:5px;}
+.why textarea{
+  width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;
+  font-family:inherit;font-size:13.5px;resize:vertical;min-height:54px;color:var(--ink);background:#fff;
+}
+.why textarea:focus{outline:none;border-color:#d5c9b8;}
+.why textarea:disabled{background:#fbfaf9;color:var(--ink2);}
+
+.sol{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2);display:none;}
+.sol.show{display:block;}
+.sol h4{font-size:13px;margin:0 0 5px;color:var(--ink);}
+.sol h4 + p{margin:0 0 12px;}
+.sol p{font-size:13.5px;color:var(--ink2);line-height:1.75;}
+.sol .check{
+  background:var(--accent-soft);border:1px solid #f0dcce;border-radius:8px;
+  padding:10px 12px;font-size:13.5px;color:#7d4318;margin-top:2px;
+}
+.sol .check b{color:var(--accent);}
+.sol em{font-style:normal;background:#f6f0e6;padding:0 3px;border-radius:3px;}
+.ext{
+  background:#fbf7f0;border:1px dashed #dcd3c6;border-radius:8px;
+  padding:13px 15px;margin-bottom:14px;font-size:13.5px;color:#7a6a4e;line-height:1.7;
+}
+.ext code{background:#fff;border:1px solid #e5ddcf;border-radius:4px;padding:1px 6px;font-size:13px;}
+.opts.nums{flex-direction:row;flex-wrap:wrap;gap:8px;}
+.opts.nums .opt{width:auto;flex:1;min-width:56px;justify-content:center;font-size:17px;padding:12px 8px;}
+.opts.nums .mk{margin-left:6px;font-size:10.5px;}
+.prev{
+  font-size:12px;color:var(--bad);background:var(--bad-soft);border:1px solid #f4d9d6;
+  border-radius:6px;padding:6px 10px;margin-bottom:12px;
+}
+
+.bar{
+  position:sticky;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 -2px 12px rgba(0,0,0,.04);
+}
+.bar .st{font-size:13px;color:var(--ink3);}
+.bar .btns{display:flex;gap:8px;}
+.bar button{
+  font-family:inherit;font-size:13.5px;font-weight:600;border-radius:8px;padding:9px 18px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2);
+}
+.bar button.pri{background:var(--accent);border-color:var(--accent);color:#fff;}
+.bar button.pri:disabled{background:#e8e3dc;border-color:#e8e3dc;color:#a9a49c;cursor:not-allowed;}
+.bar button:not(.pri):hover{background:var(--line2);}
+
+.result{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;display:none;
+}
+.result.show{display:block;}
+.result .big{font-size:22px;font-weight:700;letter-spacing:-.02em;}
+.result .sub{font-size:13px;color:var(--ink3);margin-top:3px;}
+.result ul{margin:12px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2);line-height:1.8;}
+
+/* ---------- 모바일 / 태블릿 ---------- */
+@media (max-width:860px){
+  .wrap{padding:16px 14px 40px;}
+  header.top{margin-bottom:14px;gap:8px;}
+  header.top h1{font-size:18px;width:100%;}
+  .cal{position:static;padding:12px;}
+  .cal-head button{width:38px;height:38px;font-size:17px;}
+  .day{font-size:15px;}
+  .q{padding:15px 14px;}
+  .q-stem{font-size:15px;}
+  .passage{font-size:16px;line-height:1.8;padding:13px 14px;}
+  .opt{padding:12px 13px;font-size:15px;min-height:48px;align-items:center;}
+  .opt .mk{font-size:11px;}
+  .why textarea{font-size:16px;}  /* iOS 자동 확대 방지 */
+  .sol p,.sol .check{font-size:14.5px;}
+  .bar{
+    padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+    border-radius:12px 12px 0 0;margin:0 -14px;
+  }
+  .bar .st{width:100%;}
+  .bar .btns{width:100%;}
+  .bar button{flex:1;padding:13px 10px;font-size:15px;}
+}
+@media (max-width:420px){
+  .passage{font-size:15.5px;}
+  .tag,.tag.src{font-size:10.5px;padding:2px 6px;}
+}
+@media print{
+  .cal,.bar,.why{display:none!important;}
+  .layout{grid-template-columns:1fr;}
+  .q,.sess-head,.result{break-inside:avoid;border-color:#ccc;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>수능 영어 학습 캘린더</h1>
+  <span class="stage" id="stageBadge">1단계 · 목표 40–60%</span>
+  <span class="streak" id="streakBadge">기출은 출처만 · 창작 문항은 전문 수록</span>
+</header>
+
+<div class="layout">
+
+  <!-- calendar -->
+  <div class="cal">
+    <div class="cal-head">
+      <button id="prevM" aria-label="이전 달">‹</button>
+      <span class="m" id="monthLabel"></span>
+      <button id="nextM" aria-label="다음 달">›</button>
+    </div>
+    <div class="dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="grid" id="calGrid"></div>
+    <div class="cal-legend">
+      <span><i style="background:#b4571f"></i>문제 있음 · 미채점</span>
+      <span><i style="background:#2f7a4d"></i>채점 완료</span>
+    </div>
+  </div>
+
+  <!-- panel -->
+  <div class="panel" id="panel"></div>
+
+</div>
+</div>
+
+<script>
+/* ============================ 데이터 ============================ */
+const SESSIONS = {
+  "2026-08-16": {
+    stage: "1단계",
+    note: "기출 2 + 창작 3 · 기록상 3/5 (60%)",
+    prevWrong: {1:"어법-준동사", 2:"요지-지엽적정보"},
+    questions: [
+      {
+        src: "[기출] 2025학년도 6월 모평 29번",
+        type: "어법",
+        stem: "다음 글의 밑줄 친 부분 중, 어법상 <b>틀린</b> 것은?",
+        external: { file: "25-6.pdf", qno: "29번" },
+        answer: 2,
+        sol: {
+          why: `cued recall test는 힌트가 <b>주어지는</b> 시험이다. 힌트를 받는 쪽은 students이므로 관계절의 주어 students와 give는 능동으로 이어질 수 없다. <b>are given</b>이 맞다. 바로 앞 free recall test를 <em>without prompting</em>(힌트 없이)이라고 설명한 것이 결정적 대비 단서다.`,
+          trap: `⑤ making을 고르기 쉽다. <em>a barrier to making</em>의 to는 to부정사가 아니라 <b>전치사</b>다. a barrier to, a key to, an obstacle to, be used to — 앞이 <b>명사</b>거나 <b>be + 형용사</b>면 to는 전치사이고 뒤에는 동명사가 온다.`,
+          check: `to를 보면 to부터 읽지 말고 <b>앞 단어부터</b> 확인 — 명사·형용사 뒤의 to는 전치사(→ -ing), 동사 뒤의 to는 부정사(→ 동사원형).`
+        }
+      },
+      {
+        src: "[기출] 2026학년도 6월 모평 22번",
+        type: "요지",
+        stem: "다음 글의 요지로 가장 적절한 것은?",
+        external: { file: "26-6.pdf", qno: "22번" },
+        answer: 1,
+        sol: {
+          why: `<b>첫 문장</b>은 '정보와 의미는 같지 않다'로 두 개념을 갈라놓고, <b>마지막 문장</b>은 '해석이 모든 것의 핵심'이라고 못 박는다. 이 둘이 요지를 감싸고 있다. 동전 던지기는 이 대비를 보여 주는 <b>예시</b>일 뿐이다.`,
+          trap: `⑤가 매력적인 이유는 지문에 Fortune·cheating 같은 <em>주관적 해석</em> 사례가 나오기 때문이다. 하지만 지문 어디에도 '왜곡'이라는 <b>부정적 가치판단</b>은 없다. 글은 해석을 문제로 보지 않고 의미가 생기는 필수 과정으로 본다.`,
+          check: `요지는 <b>첫 문장 + 마지막 문장</b>으로 확정하고, 예시 문단의 인상으로 고르지 않는다. 지문에 없는 가치판단어(왜곡·필수·위험)가 든 선택지는 일단 배제.`
+        }
+      },
+      {
+        src: "[창작·웹] 자체 제작",
+        type: "목적",
+        stem: "다음 글의 목적으로 가장 적절한 것은?",
+        letter: true,
+        passage: `Dear Mr. Reynolds,
+
+Our club, the Green Valley Hiking Association, has enjoyed the Pinewood Trail for more than fifteen years, and we are grateful for the care your office has given it. Last spring your team replaced the wooden bridge near the entrance, and members still mention how solid it feels. This year, however, several of us noticed that the direction signs at the three main junctions have faded almost completely. Two hikers who joined us in July walked in the wrong direction for nearly an hour before they found their way back. We would therefore like to ask that new signs be installed before the autumn season begins. Our members are willing to help with the work if that would be useful.
+
+Sincerely,
+Daniel Cho`,
+        opts: [
+          "등산로 표지판 교체를 요청하려고",
+          "다리 보수 공사에 대해 감사를 표하려고",
+          "등산 동호회 가입 방법을 안내하려고",
+          "등산로 폐쇄 계획에 항의하려고",
+          "자원봉사자 모집을 공지하려고"
+        ],
+        answer: 1,
+        sol: {
+          why: `결정적 문장은 <em>We would therefore like to ask that new signs be installed</em>. 앞의 '표지판이 흐려졌다 → 길을 잃었다'는 요청의 <b>근거</b>이고, 마지막의 '돕겠다'는 <b>덧붙임</b>이다.`,
+          trap: `②는 첫 두 문장(감사·다리 보수 칭찬)만 읽으면 고르게 된다. 영어 편지는 본론 앞에 <b>인사와 감사</b>를 먼저 놓는 것이 관례라, 앞부분은 목적이 아닌 예의다.`,
+          check: `편지글의 목적은 <b>however·but·therefore 뒤</b>, 그리고 <b>would like to / I am writing to</b> 구문에 있다. 첫 문장으로 목적을 정하지 않는다.`
+        }
+      },
+      {
+        src: "[창작·웹] 자체 제작",
+        type: "주장",
+        stem: "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+        passage: `Many learners believe that the fastest way to improve is to solve as many problems as possible. So they finish one workbook and immediately open the next, counting pages rather than errors. But the questions you answered correctly teach you almost nothing new; you already knew them. The value is hidden in the ones you missed. When you write down why you chose a wrong option — not simply what the right answer was — you turn a single mistake into a rule you can apply next time. A student who studies ten errors carefully will often outperform one who races through a hundred questions. Slow down at the point of failure. Keep a record of your wrong answers, and return to that record before you begin anything new.`,
+        opts: [
+          "문제 풀이량을 꾸준히 늘려 나가야 한다.",
+          "틀린 문제는 원인을 기록하고 반복해서 복습해야 한다.",
+          "학습 계획을 세울 때 목표를 구체적으로 정해야 한다.",
+          "여러 교재를 병행하여 약점을 보완해야 한다.",
+          "시험 직전에는 새로운 문제를 풀지 말아야 한다."
+        ],
+        answer: 2,
+        sol: {
+          why: `마지막 두 문장 <em>Slow down at the point of failure. Keep a record of your wrong answers</em>가 명령문으로 주장을 직접 말한다. 주장 문항은 대개 <b>명령문·조동사(should/must)</b>에 답이 있다.`,
+          trap: `①은 첫 문장 <em>Many learners believe…</em>에 나온 말이라 익숙하게 들린다. 그러나 이 문장은 필자가 <b>반박하려고 가져온 통념</b>이다. But 이후로 글이 뒤집힌다.`,
+          check: `주장 문항에서 <b>첫 문장은 통념</b>인 경우가 많다. But·However를 찾아 그 <b>뒤</b>에서 답을 고른다.`
+        }
+      },
+      {
+        src: "[창작·웹] 자체 제작",
+        type: "주제",
+        stem: "다음 글의 주제로 가장 적절한 것은?",
+        passage: `When city planners measure the benefit of street trees, they usually count them as decoration — pleasant, but optional. Recent measurements suggest otherwise. On a summer afternoon, the surface of an unshaded road can be more than twenty degrees hotter than the same road under a canopy of leaves. That difference does not stay outdoors. Buildings beside shaded streets absorb less heat, so their residents run air conditioners for fewer hours and use less electricity. In several districts, the money saved on cooling over a decade exceeded what the city had spent planting and maintaining the trees. Seen this way, a row of trees is not ornament but infrastructure, quietly doing the work of machinery that would otherwise have to be bought and powered.`,
+        opts: [
+          "street trees as a cost-saving urban cooling system",
+          "difficulties of maintaining trees in crowded cities",
+          "health benefits of walking in shaded neighborhoods",
+          "the growing demand for energy-efficient buildings",
+          "how city planners choose species for street planting"
+        ],
+        answer: 1,
+        sol: {
+          why: `<em>the money saved on cooling over a decade exceeded what the city had spent</em>와 마지막 문장 <em>not ornament but infrastructure</em>가 주제를 확정한다. 가로수 = 장식이 아니라 <b>비용을 아끼는 냉방 설비</b>.`,
+          trap: `④는 지문의 단어(electricity, cooling)를 그대로 재활용했지만 <b>주어가 건물</b>로 바뀌었다. 글의 중심 소재는 처음부터 끝까지 street trees다.`,
+          check: `주제 선택지는 <b>중심 소재가 그대로 주어 자리에 있는지</b> 먼저 확인. 지문 단어가 많이 보인다고 정답이 아니다.`
+        }
+      }
+    ]
+  },
+
+  "2026-08-17": {
+    stage: "1단계",
+    note: "기출 2 + 창작 3 · 어법 준동사 집중 보강",
+    prevWrong: null,
+    questions: [
+      {
+        src: "[기출] 2026학년도 수능 29번",
+        type: "어법",
+        stem: "다음 글의 밑줄 친 부분 중, 어법상 <b>틀린</b> 것은?",
+        external: { file: "26수능.pdf", qno: "29번" },
+        answer: 2,
+        sol: {
+          why: `문장의 주어는 <em>The package of tools, foraging techniques, …</em>인데 <b>본동사가 없다</b>. used by any group of foragers는 주어를 꾸미는 분사구일 뿐이다. 따라서 being이 아니라 <b>is</b>가 와야 한다.`,
+          trap: `주어가 A, B, C, D로 길게 늘어지고 그 뒤에 used by…까지 붙어서, 읽는 사람이 <em>동사를 이미 봤다고 착각</em>하게 만든다. used를 본동사로 잘못 읽으면 being이 자연스럽게 느껴진다.`,
+          check: `밑줄에 <b>-ing / p.p.</b>가 보이면 먼저 <b>"이 문장의 본동사가 따로 있나?"</b>를 센다. 본동사가 없으면 준동사는 무조건 틀린 것이다.`
+        }
+      },
+      {
+        src: "[기출] 2026학년도 수능 20번",
+        type: "주장",
+        stem: "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+        external: { file: "26수능.pdf", qno: "20번" },
+        answer: 2,
+        sol: {
+          why: `마지막 문장의 <em>must be recognized</em>가 주장을 직접 말한다. 첫 문장의 <em>failed to recognize</em>와 정확히 짝을 이룬다.`,
+          trap: `③은 Shakespeare라는 유명한 고유명사가 눈에 띄어서 고르기 쉽다. 그러나 셰익스피어는 <em>Unlike Shakespeare</em>, 즉 <b>대조를 위한 비교 대상</b>으로만 등장한다. Unlike/Compared to 뒤의 대상은 글의 주인공이 아니다.`,
+          check: `주장 문항은 <b>must / should / need to</b>가 들어간 문장을 먼저 찾는다. 고유명사가 나오면 "주인공인가, 비교 대상인가"를 확인.`
+        }
+      },
+      {
+        src: "[창작·웹] 자체 제작 · 준동사 확인",
+        type: "어법",
+        stem: "다음 글의 밑줄 친 부분 중, 어법상 <b>틀린</b> 것은?",
+        passage: `For centuries, mapmakers drew coastlines that <u>① were</u> partly imagined, filling the empty spaces with sea creatures and confident guesses. A captain who carried such a chart <u>② felt</u> prepared, even when it was badly wrong. Modern navigation makes it easy <u>③ to laugh</u> at those documents. Yet the charts produced by these early cartographers <u>④ being</u> valued less for their accuracy than for the certainty they projected — and that preference has not disappeared. We still choose a detailed plan over an honest blank, and a forecast that sounds certain over one <u>⑤ admitting</u> doubt.`,
+        note: "* cartographer: 지도 제작자",
+        opts: ["were", "felt", "to laugh", "being", "admitting"],
+        answer: 4,
+        sol: {
+          why: `1번 문항과 <b>똑같은 구조</b>다. 주어는 <em>the charts</em>, produced by these early cartographers는 주어를 꾸미는 분사구여서 본동사가 비어 있다 → being이 아니라 <b>were</b>.`,
+          trap: `③ to laugh와 ⑤ admitting이 흔들리게 만든다. ③은 <em>makes it easy to laugh</em>로 it이 가목적어라 to부정사가 맞고, ⑤는 <em>one(= a forecast) admitting doubt</em>로 명사를 뒤에서 꾸미는 분사라 맞다. 둘 다 <b>본동사가 이미 있는</b> 문장이다.`,
+          check: `밑줄 문항은 <b>①부터 순서대로 보지 말고</b>, 문장마다 본동사를 먼저 세어라. 동사가 비어 있는 문장이 답이다.`
+        }
+      },
+      {
+        src: "[창작·웹] 자체 제작",
+        type: "요지",
+        stem: "다음 글의 요지로 가장 적절한 것은?",
+        passage: `Willpower gets most of the credit when someone finally changes a habit, but it is usually the least reliable part of the story. People who succeed in exercising regularly are rarely more determined than those who give up; more often, they have simply made the behaviour harder to skip. They sleep in their running clothes. They agree to meet a friend at six who will notice an empty sidewalk. Each of these arrangements removes one decision from the morning, and a decision that is never made cannot be lost. Motivation rises and falls with sleep, weather and mood, but a well-built routine keeps working on the mornings when motivation does not show up at all.`,
+        opts: [
+          "행동 변화를 지속시키는 것은 의지력보다 미리 설계된 환경과 습관이다.",
+          "운동은 혼자 하는 것보다 다른 사람과 함께할 때 효과가 크다.",
+          "목표는 처음부터 달성 가능한 수준으로 낮춰 잡아야 한다.",
+          "충분한 수면이 아침 운동의 성패를 좌우한다.",
+          "의지가 약한 사람일수록 전문가의 도움을 받아야 한다."
+        ],
+        answer: 1,
+        sol: {
+          why: `첫 문장에서 <em>willpower … the least reliable part</em>로 통념을 내리고, 마지막 문장 <em>a well-built routine keeps working</em>으로 대안을 세운다. 운동복·친구 약속은 그 대안의 <b>예시</b>다.`,
+          trap: `②는 '친구와 여섯 시에 만난다'는 한 줄에서 나온다. 그런데 이 문장은 <em>운동을 건너뛰기 어렵게 만드는 장치</em>의 예시지, 함께 하는 운동의 효과를 말한 것이 아니다.`,
+          check: `요지 문항에서 <b>예시 한 줄만 근거인 선택지</b>는 거의 오답이다. 첫 문장과 마지막 문장 둘 다를 설명하는 선택지를 고른다.`
+        }
+      },
+      {
+        src: "[창작·웹] 자체 제작",
+        type: "주제",
+        stem: "다음 글의 주제로 가장 적절한 것은?",
+        passage: `When a factory closes, the cheapest option on paper is almost always to knock it down and start again. Demolition, however, hides costs that never appear in the estimate. The concrete and steel already standing represent decades of energy that has been spent and cannot be spent twice; replacing them means paying that bill a second time. Cities that turned old mills into apartments and libraries found that the conversions ran slower and demanded more patience, but they produced buildings that residents grew attached to, and attached residents move away less often. The greenest building, as one architect likes to say, is usually the one that is already standing.`,
+        opts: [
+          "hidden costs of demolishing and rebuilding old structures",
+          "techniques for making concrete more environmentally friendly",
+          "the difficulty of finding tenants for converted factories",
+          "how architects design public libraries for growing cities",
+          "why large construction projects usually exceed their budgets"
+        ],
+        answer: 1,
+        sol: {
+          why: `<em>Demolition, however, hides costs that never appear in the estimate</em>가 주제문이고, 마지막 문장 <em>the greenest building is the one already standing</em>이 이를 정리한다. 철거의 숨은 비용이 글 전체를 관통한다.`,
+          trap: `⑤는 costs, budget, construction 같은 <b>같은 계열 단어</b>를 쓰기 때문에 익숙하게 느껴진다. 하지만 이 글은 '예산 초과'를 다룬 적이 없다. 지문의 소재는 <b>철거 vs 재사용</b>이다.`,
+          check: `주제 선택지는 지문 단어가 많이 겹치는 쪽이 아니라, <b>중심 대비(A가 아니라 B)</b>를 담은 쪽을 고른다.`
+        }
+      }
+    ]
+  }
+};
+
+/* ============================ 상태 ============================ */
+const LS = "suneung-cal-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(LS) || "{}"); } catch(e){ store = {}; }
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(store)); }catch(e){} }
+function st(date){
+  if(!store[date]) store[date] = { picks:{}, whys:{}, graded:false };
+  return store[date];
+}
+
+const TODAY = "2026-08-16";
+const ALL = Object.keys(SESSIONS).sort();
+// 아직 채점하지 않은 가장 최근 세션을 기본으로 연다. 전부 채점했으면 마지막 세션.
+let selDate = ALL.filter(k => !(store[k] && store[k].graded)).pop() || ALL[ALL.length-1];
+let viewY = Number(selDate.slice(0,4)), viewM = Number(selDate.slice(5,7)) - 1;
+
+/* ============================ 캘린더 ============================ */
+const MON = ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
+function key(y,m,d){ return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`; }
+
+function renderCal(){
+  document.getElementById("monthLabel").textContent = `${viewY}년 ${MON[viewM]}`;
+  const grid = document.getElementById("calGrid");
+  grid.innerHTML = "";
+  const first = new Date(viewY, viewM, 1).getDay();
+  const days = new Date(viewY, viewM+1, 0).getDate();
+  for(let i=0;i<first;i++){
+    const b=document.createElement("div"); b.className="day pad"; grid.appendChild(b);
+  }
+  for(let d=1; d<=days; d++){
+    const k = key(viewY, viewM, d);
+    const has = !!SESSIONS[k];
+    const el = document.createElement(has ? "button" : "div");
+    el.className = "day" + (has?" has":"") + (k===selDate?" sel":"") + (k===TODAY?" today":"");
+    if(has && store[k] && store[k].graded) el.classList.add("done");
+    el.innerHTML = `<span>${d}</span>` + (has ? `<span class="dot"></span>` : `<span style="height:5px"></span>`);
+    if(has) el.onclick = () => { selDate = k; renderCal(); renderPanel(); };
+    grid.appendChild(el);
+  }
+}
+document.getElementById("prevM").onclick = ()=>{ viewM--; if(viewM<0){viewM=11;viewY--;} renderCal(); };
+document.getElementById("nextM").onclick = ()=>{ viewM++; if(viewM>11){viewM=0;viewY++;} renderCal(); };
+
+/* ============================ 패널 ============================ */
+function fmtDate(k){
+  const [y,m,d] = k.split("-").map(Number);
+  const w = ["일","월","화","수","목","금","토"][new Date(y,m-1,d).getDay()];
+  return `${y}년 ${m}월 ${d}일 (${w})`;
+}
+
+function renderPanel(){
+  const panel = document.getElementById("panel");
+  const sess = SESSIONS[selDate];
+  if(!sess){ panel.innerHTML = `<div class="empty">이 날짜에는 세션이 없습니다.<br>캘린더에서 표시된 날짜를 눌러 주세요.</div>`; return; }
+  const s = st(selDate);
+
+  let h = `<div class="sess-head">
+      <div><div class="d">${fmtDate(selDate)}</div>
+      <div class="meta">${sess.stage} · ${sess.note}</div></div>
+      <div class="score" id="scoreTag"></div>
+    </div>
+    <div class="result" id="resultBox"></div>`;
+
+  sess.questions.forEach((q, idx) => {
+    const n = idx+1;
+    h += `<div class="q" id="q${n}">
+      <div class="q-head">
+        <span class="q-no">${n}.</span>
+        <span class="tag src">${q.src}</span>
+        <span class="tag">${q.type}</span>
+      </div>
+      <div class="q-stem">${q.stem}</div>
+      ${q.external
+        ? `<div class="ext"><b>지문은 저작권 문제로 싣지 않았습니다.</b><br>
+             집에 있는 <code>${q.external.file}</code>를 열어 <b>${q.external.qno}</b>을 푼 뒤, 아래에서 고른 답을 눌러 주세요.</div>`
+        : `<div class="passage${q.letter?" letter":""}">${q.passage}${q.note?`<div class="note">${q.note}</div>`:""}</div>`}
+      <div class="opts${q.external?" nums":""}">`;
+    for(let i=0;i<5;i++){
+      const num = "①②③④⑤"[i];
+      const label = q.opts ? `<span class="t">${q.opts[i]}</span>` : "";
+      h += `<button class="opt" data-q="${n}" data-o="${i+1}"><span class="n">${num}</span>${label}<span class="mk"></span></button>`;
+    }
+    h += `</div>
+      <div class="why">
+        <label>이 답을 고른 이유 (짧게라도 적어야 오답 원인이 잡힙니다)</label>
+        <textarea data-why="${n}" placeholder="예) ~라는 문장이 근거라고 봤다"></textarea>
+      </div>
+      <div class="sol" id="sol${n}"></div>
+    </div>`;
+  });
+
+  h += `<div class="bar">
+      <span class="st" id="progressTxt"></span>
+      <div class="btns">
+        <button id="resetBtn">다시 풀기</button>
+        <button class="pri" id="gradeBtn">채점하기</button>
+      </div>
+    </div>`;
+
+  panel.innerHTML = h;
+
+  // 이벤트 연결
+  panel.querySelectorAll(".opt").forEach(b=>{
+    b.onclick = ()=>{
+      if(st(selDate).graded) return;
+      const q = b.dataset.q;
+      st(selDate).picks[q] = Number(b.dataset.o);
+      save();
+      panel.querySelectorAll(`.opt[data-q="${q}"]`).forEach(x=>x.classList.remove("pick"));
+      b.classList.add("pick");
+      updateBar();
+    };
+  });
+  panel.querySelectorAll("textarea").forEach(t=>{
+    t.oninput = ()=>{ st(selDate).whys[t.dataset.why] = t.value; save(); };
+  });
+  document.getElementById("gradeBtn").onclick = grade;
+  document.getElementById("resetBtn").onclick = ()=>{
+    store[selDate] = { picks:{}, whys:{}, graded:false };
+    save(); renderCal(); renderPanel();
+  };
+
+  restore();
+}
+
+function restore(){
+  const s = st(selDate);
+  Object.entries(s.picks).forEach(([q,o])=>{
+    const b = document.querySelector(`.opt[data-q="${q}"][data-o="${o}"]`);
+    if(b) b.classList.add("pick");
+  });
+  Object.entries(s.whys).forEach(([q,v])=>{
+    const t = document.querySelector(`textarea[data-why="${q}"]`);
+    if(t) t.value = v;
+  });
+  if(s.graded) reveal();
+  updateBar();
+}
+
+function updateBar(){
+  const s = st(selDate);
+  const total = SESSIONS[selDate].questions.length;
+  const done = Object.keys(s.picks).length;
+  const txt = document.getElementById("progressTxt");
+  const btn = document.getElementById("gradeBtn");
+  if(!txt) return;
+  if(s.graded){
+    txt.textContent = "채점 완료 — 해설이 공개되었습니다.";
+    btn.disabled = true; btn.textContent = "채점 완료";
+  } else {
+    txt.textContent = `${done} / ${total} 문항 선택함`;
+    btn.disabled = done < total;
+    btn.textContent = done < total ? `채점하기 (${total-done}문항 남음)` : "채점하기";
+  }
+}
+
+function grade(){
+  const s = st(selDate);
+  if(Object.keys(s.picks).length < SESSIONS[selDate].questions.length) return;
+  s.graded = true; save();
+  reveal(); renderCal();
+  document.getElementById("resultBox").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function reveal(){
+  const sess = SESSIONS[selDate];
+  const s = st(selDate);
+  let correct = 0;
+  const wrongList = [];
+
+  sess.questions.forEach((q, idx)=>{
+    const n = idx+1;
+    const pick = s.picks[n];
+    const ok = pick === q.answer;
+    if(ok) correct++; else wrongList.push({n, q, pick});
+
+    document.querySelectorAll(`.opt[data-q="${n}"]`).forEach(b=>{
+      const o = Number(b.dataset.o);
+      b.disabled = true; b.classList.remove("pick");
+      if(o === q.answer){ b.classList.add("correct"); b.querySelector(".mk").textContent = "정답"; }
+      else if(o === pick){ b.classList.add("wrong"); b.querySelector(".mk").textContent = "내가 고른 답"; }
+    });
+    const t = document.querySelector(`textarea[data-why="${n}"]`);
+    if(t) t.disabled = true;
+
+    const sol = document.getElementById("sol"+n);
+    const prev = sess.prevWrong && sess.prevWrong[n]
+      ? `<div class="prev">지난 기록에서도 틀린 문항 — 오답 원인 <b>${sess.prevWrong[n]}</b></div>` : "";
+    sol.innerHTML = prev
+      + `<h4>${ok ? "✓ 정답" : "정답: " + "①②③④⑤"[q.answer-1]} — 근거</h4><p>${q.sol.why}</p>`
+      + `<h4>왜 그 오답이 매력적이었나</h4><p>${q.sol.trap}</p>`
+      + `<div class="check"><b>체크 포인트</b> — ${q.sol.check}</div>`;
+    sol.classList.add("show");
+  });
+
+  const total = sess.questions.length;
+  document.getElementById("scoreTag").textContent = `${correct} / ${total} (${Math.round(correct/total*100)}%)`;
+  const box = document.getElementById("resultBox");
+  box.innerHTML = `<div class="big">${correct} / ${total}</div>
+    <div class="sub">득점률 ${Math.round(correct/total*100)}% · 목표 구간 40–60%</div>`
+    + (wrongList.length
+      ? `<ul>${wrongList.map(w=>`<li><b>${w.n}번</b> (${w.q.type}) — 고른 답 ${"①②③④⑤"[w.pick-1]}, 정답 ${"①②③④⑤"[w.q.answer-1]}</li>`).join("")}</ul>`
+      : `<ul><li>전 문항 정답. 연속 만점 일수가 올라갑니다.</li></ul>`);
+  box.classList.add("show");
+  updateBar();
+}
+
+renderCal();
+renderPanel();
+console.log("[cal] ready · sessions:", Object.keys(SESSIONS).join(","), "· selected:", selDate);
+</script>
+</body>
+</html>
